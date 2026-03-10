@@ -1,0 +1,19 @@
+{
+  "name": "manage_automation",
+  "description": "Get, create, update, or delete Home Assistant automations. Use list_entities with domain 'automation' to discover existing automations first.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "action": {
+      "type": "string",
+      "description": "The operation to perform: get, save, or delete."
+    },
+    "automation_id": {
+      "type": "string",
+      "description": "The automation ID (the part after 'automation.' in the entity ID, e.g. 'morning_lights' for automation.morning_lights). For 'save' with a new automation, choose a descriptive snake_case ID."
+    },
+    "config": {
+      "type": "string",
+      "description": "JSON string containing the automation configuration (required for 'save' action). Must include 'alias', 'trigger', and 'action' keys. See Home Assistant automation documentation for the full schema."
+    }
+  }
+}

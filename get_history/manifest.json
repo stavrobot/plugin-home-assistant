@@ -1,0 +1,19 @@
+{
+  "name": "get_history",
+  "description": "Get state history for a Home Assistant entity over a time period.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "entity_id": {
+      "type": "string",
+      "description": "The entity ID to get history for (e.g. sensor.temperature)."
+    },
+    "start": {
+      "type": "string",
+      "description": "Start of the time period as an ISO 8601 timestamp (e.g. 2024-01-15T00:00:00Z). Defaults to 1 day ago if omitted."
+    },
+    "end": {
+      "type": "string",
+      "description": "End of the time period as an ISO 8601 timestamp. Defaults to now if omitted."
+    }
+  }
+}

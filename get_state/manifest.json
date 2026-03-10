@@ -1,0 +1,11 @@
+{
+  "name": "get_state",
+  "description": "Get the current state and attributes of one or more Home Assistant entities.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "entity_id": {
+      "type": "string",
+      "description": "Entity ID or comma-separated list of entity IDs (e.g. light.living_room or light.living_room,sensor.temperature)."
+    }
+  }
+}

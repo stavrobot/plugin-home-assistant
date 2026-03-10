@@ -1,0 +1,23 @@
+{
+  "name": "call_service",
+  "description": "Call a Home Assistant service to control devices. Examples: turn on/off lights, set thermostat temperature, lock/unlock doors, activate scenes, trigger automations.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "domain": {
+      "type": "string",
+      "description": "The service domain (e.g. light, switch, climate, lock, scene, automation, media_player)."
+    },
+    "service": {
+      "type": "string",
+      "description": "The service to call (e.g. turn_on, turn_off, toggle, set_temperature)."
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "The target entity ID (e.g. light.living_room). Some services like scene.turn_on act on the scene itself. Omit for services that don't target a specific entity."
+    },
+    "data": {
+      "type": "string",
+      "description": "Optional JSON string with additional service data (e.g. {\"brightness\": 128, \"color_name\": \"blue\"} for lights, or {\"temperature\": 22} for climate). Omit if not needed."
+    }
+  }
+}
