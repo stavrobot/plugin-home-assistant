@@ -7,7 +7,7 @@ This plugin lets Stavrobot control and query your Home Assistant instance via th
 Tell Stavrobot to install the plugin from:
 
 ```
-https://github.com/stavrobot/plugin-homeassistant
+https://github.com/stavrobot/plugin-home-assistant
 ```
 
 ## Configuration
