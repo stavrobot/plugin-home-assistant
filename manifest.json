@@ -1,6 +1,7 @@
 {
   "name": "home-assistant",
   "description": "Control and query Home Assistant devices, services, automations, and history.",
+  "summary": "Control Home Assistant devices and automations",
   "config": {
     "url": {
       "description": "Home Assistant URL (e.g. http://homeassistant.local:8123)",
