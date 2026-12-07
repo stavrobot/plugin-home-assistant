@@ -4,6 +4,7 @@
 # ///
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +22,20 @@ def main() -> None:
     try:
         domain = params["domain"]
         service = params["service"]
+
+        # Both values are interpolated into the request path, so a value like
+        # "light/../lock" would reach an endpoint other than the domain the owner
+        # approved. Only plain service identifiers are accepted.
+        for name, value in (("domain", domain), ("service", service)):
+            if not re.fullmatch(r"[a-z0-9_]+", value):
+                json.dump(
+                    {
+                        "error": f"Invalid '{name}' parameter: it must contain only "
+                        "lowercase letters, digits and underscores."
+                    },
+                    sys.stdout,
+                )
+                return
 
         body: dict = {}
 

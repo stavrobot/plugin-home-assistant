@@ -1,7 +1,10 @@
 {
   "name": "call_service",
-  "description": "Call a Home Assistant service to control devices. Examples: turn on/off lights, set thermostat temperature, lock/unlock doors, activate scenes, trigger automations.",
+  "description": "Call a Home Assistant service to control devices. Examples: turn on/off lights, set thermostat temperature, lock/unlock doors, activate scenes, trigger automations. The owner must approve each service domain before it is called: a call for a domain with no approval does not run and returns a message that tells you to wait for the approval.",
   "entrypoint": "run.py",
+  "approval": {
+    "parameter": "domain"
+  },
   "parameters": {
     "domain": {
       "type": "string",
